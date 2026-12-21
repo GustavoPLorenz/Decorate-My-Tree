@@ -4,16 +4,52 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>gifting tree!</title>
-        <link rel="stylesheet" href="main.css">
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <h1>Send me gifts!</h1>
-        <p>0 gifts</p>
+        <p id="count">0 gifts</p>
 
-        <div id="tree"><img src="Media/Tree.png" alt="Christmas tree"></div>
+        <div id="tree"><img id="treeImage" src="Media/Tree.png" alt="Christmas tree"></div>
 
         <p id="hint" hidden>tap the tree where you want your gift!</p>
         <button id="hangButton">leave me a gift!</button>
         <button id="cancelButton" class="outline" hidden>cancel</button>
+
+        <dialog id="writeBox">
+            <form id="form">
+                <h2>Send me a gift</h2>
+        
+                <p>Pick a gift:</p>
+                <div id="picker">
+                    <label><input type="radio" name="gift" value="/Media/Gift1.png" checked><img class="option" src="Media/Gift1.png" alt="Gift 1"></label>
+                    <label><input type="radio" name="gift" value="/Media/Gift2.png"><img class="option" src="Media/Gift2.png" alt="Gift 2"></label>
+                    <label><input type="radio" name="gift" value="/Media/Gift3.png"><img class="option" src="Media/Gift3.png" alt="Gift 3"></label>
+                </div>
+        
+                <label for="nameInput">Your name</label>
+                <input id="nameInput" type="text" maxlength="30" required>
+                
+                <br>
+
+                <label for="messageInput">Your message</label>
+                <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+    
+        
+                <button type="submit">Hang on tree</button>
+                <button type="button" id="formCancel" class="outline">Cancel</button>
+            </form>
+        </dialog>
+
+        <dialog id="readBox">
+            <img id="readGift" alt="" width="80">
+            <p id="readMessage"></p>
+            <p id="readName" class="note"></p>
+            <button id="closeButton" class="outline">close</button>
+        </dialog>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="script.js"></script>
     </body>
 </html>

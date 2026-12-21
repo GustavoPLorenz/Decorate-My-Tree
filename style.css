@@ -1,0 +1,105 @@
+* {
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+body {
+    background-image: linear-gradient(180deg, dodgerblue,slateblue);
+    color: white;
+    text-align: center;
+    margin: 0;
+    min-height: 100vh;
+}
+
+h1 {
+    padding: 20px 0px;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 50px auto;
+}
+
+#tree.placing {
+    outline: 3px dashed gold;
+}
+
+img {
+    image-rendering: pixelated;
+}
+
+#treeImage {
+    display: block;
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+}
+
+button {
+    background-color: rgb(255, 0, 0);
+    color: white;
+    font-size: 1.5em;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    border-color: rgb(255, 255, 255);
+}
+
+.gift {
+    position: absolute;
+    width: 10%;
+    transform: translate(-50%, -50%);
+}
+ 
+.gift:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+ 
+#tree.placing .gift {
+    pointer-events: none;
+}
+
+#picker {
+    display: block;
+    flex-wrap: wrap;
+    gap: 32px;
+    left: 50%;
+    align-self: auto;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: green;
+    background: #e5f3e9;
+}
+
+#nameInput, #messageInput {
+    margin: 10px 0px;
+    position: relative;
+    display: block;
+    width: 70%;
+    left: 50%;
+    transform: translate(-50%);
+}
+
+dialog {
+    background-color:rgb(207, 207, 207);
+    border-color: white;
+}
